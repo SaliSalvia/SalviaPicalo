@@ -1,14 +1,14 @@
-package com.example.ui
+package com.salviapicalo.app.ui
 
 import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.R
-import com.example.core.AppContainer
-import com.example.core.ReadinessState
-import com.example.core.RouterExecutionResult
+import com.salviapicalo.app.R
+import com.salviapicalo.app.core.AppContainer
+import com.salviapicalo.app.core.ReadinessState
+import com.salviapicalo.app.core.RouterExecutionResult
 import com.salviapicalo.core.model.*
 import com.salviapicalo.core.security.UserSettings
 import com.salviapicalo.providers.contract.SalviaProvider

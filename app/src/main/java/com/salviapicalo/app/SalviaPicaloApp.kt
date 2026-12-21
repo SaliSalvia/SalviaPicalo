@@ -1,7 +1,7 @@
-package com.example
+package com.salviapicalo.app
 
 import android.app.Application
-import com.example.core.AppContainer
+import com.salviapicalo.app.core.AppContainer
 
 class SalviaPicaloApp : Application() {
     lateinit var container: AppContainer

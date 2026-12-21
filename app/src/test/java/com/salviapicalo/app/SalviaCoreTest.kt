@@ -1,10 +1,10 @@
-package com.example
+package com.salviapicalo.app
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import com.example.core.AppContainer
-import com.example.core.ExecutionRouter
-import com.example.core.RouterExecutionResult
+import com.salviapicalo.app.core.AppContainer
+import com.salviapicalo.app.core.ExecutionRouter
+import com.salviapicalo.app.core.RouterExecutionResult
 import com.salviapicalo.core.model.*
 import com.salviapicalo.core.network.GradioSseEvent
 import com.salviapicalo.core.network.GradioSseParser

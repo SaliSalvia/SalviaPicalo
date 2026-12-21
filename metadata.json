@@ -1,6 +1,0 @@
-{
-  "name": "SalviaPicalo",
-  "description": "AI Virtual Clothes Try-On, Face Swap, and Style Prompt Studio with Dual-Mode Smart/Locked Routing, encrypted BYOK API Vault, and instant English LTR / Persian RTL localization.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

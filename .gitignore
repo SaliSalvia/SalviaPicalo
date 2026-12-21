@@ -19,17 +19,10 @@ local.properties
 .idea/assetWizardSettings.xml
 .DS_Store
 
-# Secrets, signing keystores & platform configs (NEVER commit)
+# Secrets and signing keystores (NEVER commit)
 .env
 .env.local
 .env.*.local
 *.jks
 *.keystore
-my-upload-key.jks
-debug.keystore
-debug.keystore.base64
-google-services.json
-app/google-services.json
-
-# AI Studio preview artifacts
-.android-preview/
+keystore.properties

@@ -13,7 +13,7 @@ import org.json.JSONObject
 class GeminiByokProvider : SalviaProvider {
     override val metadata = ProviderMetadata(
         id = "gemini_byok",
-        displayName = "Gemini Image Studio (BYOK)",
+        displayName = "Gemini API (BYOK)",
         shortName = "Gemini BYOK",
         category = ProviderCategory.CLOUD_BASELINE,
         capabilities = setOf(GenerationMode.STYLE_PROMPT, GenerationMode.TRY_ON),
@@ -24,9 +24,9 @@ class GeminiByokProvider : SalviaProvider {
         requiresCustomBaseUrl = false,
         requiresPublicImageUrl = false,
         qualityTierScore = 0.96,
-        freeTierSummaryEn = "Use your own Google AI Studio API key (no card required)",
-        freeTierSummaryFa = "با کلید شخصی Google AI Studio شما (BYOK رمزنگاری‌شده)",
-        keyHelpUrl = "https://aistudio.google.com/apikey",
+        freeTierSummaryEn = "Use your own Gemini API key (no card required)",
+        freeTierSummaryFa = "با کلید شخصی Gemini API خودتان (BYOK رمزنگاری‌شده)",
+        keyHelpUrl = "https://ai.google.dev/gemini-api/docs/api-key",
         keyHintEn = "Your personal Gemini API Key (AIza...)",
         keyHintFa = "کلید شخصی Gemini شما (AIza...)"
     )
