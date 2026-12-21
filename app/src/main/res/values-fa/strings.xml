@@ -1,0 +1,134 @@
+<resources>
+    <string name="app_name">SalviaPicalo</string>
+    <string name="app_tagline">استودیوی هوشمند پرو لباس و پرتره</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">استودیو</string>
+    <string name="nav_gallery">گالری</string>
+    <string name="nav_vault">مخزن API</string>
+
+    <!-- Modes -->
+    <string name="mode_try_on">پرو لباس</string>
+    <string name="mode_face_swap">تعویض چهره</string>
+    <string name="mode_style_prompt">استایل پرامپت</string>
+
+    <!-- Studio -->
+    <string name="studio_person_slot">عکس شخص</string>
+    <string name="studio_garment_slot">لباس مرجع</string>
+    <string name="studio_face_slot">چهره مرجع</string>
+    <string name="studio_drop_hint">برای انتخاب تصویر لمس کنید</string>
+    <string name="studio_pick_gallery">گالری</string>
+    <string name="studio_pick_camera">دوربین</string>
+    <string name="studio_pick_sample">نمونه</string>
+    <string name="studio_prompt_label">دستور استایل و تن‌خور</string>
+    <string name="studio_prompt_hint_tryon">اختیاری: مثلاً تن‌خور آزاد و سایه‌های طبیعی</string>
+    <string name="studio_prompt_hint_style">لباس یا تغییر استایل موردنظرتان را توصیف کنید…</string>
+    <string name="studio_garment_category">نوع لباس</string>
+    <string name="cat_upper_body">بالاتنه</string>
+    <string name="cat_lower_body">پایین‌تنه</string>
+    <string name="cat_dresses">کامل / پیراهن</string>
+    <string name="studio_consent_label">تأیید می‌کنم اجازه پردازش این تصاویر را دارم و می‌دانم خروجی توسط هوش مصنوعی ساخته می‌شود.</string>
+    <string name="studio_generate_cta">خلق تصویر</string>
+    <string name="studio_generating">در حال پردازش…</string>
+    <string name="studio_engine_auto">روتر هوشمند خودکار</string>
+    <string name="studio_engine_locked">قفل‌شده روی: %1$s</string>
+    <string name="studio_engine_tap_hint">تغییر موتور</string>
+
+    <!-- Pre-flight -->
+    <string name="preflight_ready">آماده • کادر واضح</string>
+    <string name="preflight_ready_face">آماده • چهره شناسایی شد</string>
+    <string name="preflight_warning">بررسی کیفیت تصویر (%1$s)</string>
+    <string name="preflight_low_res">وضوح پایین</string>
+    <string name="preflight_too_dark">نور کم</string>
+    <string name="preflight_too_bright">نور بیش از حد</string>
+    <string name="preflight_blurry">کمی تار</string>
+    <string name="preflight_no_face">چهره واضح شناسایی نشد</string>
+    <string name="preflight_multi_face">چند چهره شناسایی شد</string>
+    <string name="preflight_aspect">نسبت تصویر نامتعارف</string>
+
+    <!-- Stages -->
+    <string name="stage_precheck">بررسی اولیه تصویر…</string>
+    <string name="stage_uploading">آپلود تصویر بهینه‌شده…</string>
+    <string name="stage_queued">در صف پردازش…</string>
+    <string name="stage_rendering">در حال رندر نهایی…</string>
+    <string name="stage_finalizing">آماده‌سازی خروجی…</string>
+    <string name="stage_failover">موتور اصلی شلوغ است — انتقال به %1$s</string>
+
+    <!-- Results & Diagnostics -->
+    <string name="result_title">خروجی استودیو</string>
+    <string name="result_before">قبل</string>
+    <string name="result_after">بعد</string>
+    <string name="result_ai_badge">تولید هوش مصنوعی</string>
+    <string name="result_sandbox_badge">تست سندباکس</string>
+    <string name="result_save">ذخیره</string>
+    <string name="result_share">اشتراک</string>
+    <string name="result_saved_toast">در Pictures/SalviaPicalo ذخیره شد</string>
+    <string name="result_close">بستن</string>
+    <string name="error_locked_title">موتور قفل‌شده در دسترس نیست</string>
+    <string name="error_auto_title">خطا در تولید تصویر</string>
+    <string name="error_open_vault">باز کردن کلید API</string>
+    <string name="error_switch_auto">سوییچ به حالت خودکار</string>
+    <string name="error_dismiss">متوجه شدم</string>
+    <string name="error_consent_required">لطفاً پیش از اجرا تأییدیه اجازه پردازش تصویر را فعال کنید.</string>
+    <string name="error_missing_person">لطفاً ابتدا عکس شخص را انتخاب کنید.</string>
+    <string name="error_missing_ref">لطفاً ابتدا تصویر مرجع را انتخاب کنید.</string>
+
+    <!-- Engine Bottom Sheet -->
+    <string name="router_sheet_title">انتخاب موتور پردازش</string>
+    <string name="router_auto_title">روتر هوشمند خودکار</string>
+    <string name="router_auto_desc">انتخاب سریع‌ترین و باکیفیت‌ترین موتور فعال بر اساس سابقه زمان پاسخ و جابه‌جایی خودکار در صورت خطا.</string>
+    <string name="router_lock_section">قفل سخت روی یک موتور (بدون Fallback)</string>
+    <string name="router_badge_ready">آماده</string>
+    <string name="router_badge_free">سهمیه رایگان</string>
+    <string name="router_badge_needs_key">نیازمند کلید</string>
+    <string name="router_badge_needs_url">آدرس سرور</string>
+    <string name="router_badge_needs_bridge">پل URL</string>
+
+    <!-- Gallery -->
+    <string name="gallery_title">گالری خروجی‌ها</string>
+    <string name="gallery_filter_all">همه</string>
+    <string name="gallery_empty_title">گالری شما هنوز خالی است</string>
+    <string name="gallery_empty_desc">اولین پرو لباس یا تعویض چهره را بسازید تا اینجا با اسلایدر قبل و بعد مقایسه کنید.</string>
+    <string name="gallery_delete">حذف</string>
+
+    <!-- Vault & Settings -->
+    <string name="vault_title">مخزن کلیدهای API و تنظیمات</string>
+    <string name="vault_subtitle">تمام کلیدها با رمزنگاری Android Keystore (AES-256-GCM) فقط روی دستگاه ذخیره می‌شوند.</string>
+    <string name="vault_section_prefs">تنظیمات استودیو</string>
+    <string name="vault_language">زبان برنامه</string>
+    <string name="vault_lang_en">English (LTR)</string>
+    <string name="vault_lang_fa">فارسی (RTL)</string>
+    <string name="vault_theme">پوسته ظاهری</string>
+    <string name="vault_theme_dark">استودیوی تیره</string>
+    <string name="vault_theme_light">روشن</string>
+    <string name="vault_theme_system">سیستم</string>
+    <string name="vault_quality">وضوح آپلود</string>
+    <string name="vault_quality_balanced">متعادل 1024px</string>
+    <string name="vault_quality_ultra">اولترا 1536px</string>
+    <string name="vault_bridge_title">پل موقت URL تصویر</string>
+    <string name="vault_bridge_desc">برای سرویس‌هایی که لینک عمومی HTTPS می‌خواهند (Muapi، LightX، WaveSpeed). با کلید شخصی ImgBB (حذف خودکار پس از ۱۰ دقیقه).</string>
+    <string name="vault_bridge_enable">فعال‌سازی پل URL</string>
+    <string name="vault_bridge_key_label">کلید API سرویس ImgBB</string>
+    <string name="vault_section_baseline">سرویس‌های پایه ابری</string>
+    <string name="vault_section_extended">سرویس‌های تکمیلی ابری</string>
+    <string name="vault_section_selfhosted">سرورهای شخصی (Self-Hosted)</string>
+    <string name="vault_api_key_label">کلید API / توکن</string>
+    <string name="vault_base_url_label">آدرس پایه سرور (Base URL)</string>
+    <string name="vault_model_label">نام مدل / مسیر API (اختیاری)</string>
+    <string name="vault_save_key">ذخیره</string>
+    <string name="vault_test_ping">تست اتصال</string>
+    <string name="vault_clear_key">پاک‌کردن</string>
+    <string name="vault_saved_badge">ذخیره شد</string>
+    <string name="vault_saved_toast">اطلاعات %1$s با رمزنگاری ذخیره شد</string>
+    <string name="vault_bridge_saved_toast">تنظیمات پل URL ذخیره شد</string>
+    <string name="vault_open_guide">دریافت کلید / راهنما</string>
+    <string name="vault_telemetry_stats">میانگین %1$s • %2$d موفق / %3$d خطا</string>
+    <string name="result_save_failed">ذخیره تصویر در گالری ناموفق بود</string>
+    <string name="result_drag_hint">برای مقایسه بکشید • بزرگ‌نمایی با دو انگشت • دو ضربه برای بازنشانی</string>
+    <string name="preflight_checking">در حال بررسی تصویر…</string>
+    <string name="vault_ping_ok">آنلاین (%1$d ms)</string>
+    <string name="vault_ping_fail">خطا: %1$s</string>
+    <string name="vault_camera_denied">مجوز دوربین رد شد؛ می‌توانید از گالری انتخاب کنید.</string>
+    <string name="vault_about_title">حریم خصوصی و هوش مصنوعی مسئولانه</string>
+    <string name="vault_about_desc">ارتباط مستقیماً از دستگاه شما با سرویس انتخابی برقرار می‌شود. هیچ مکانیزم دورزدن فیلتر ایمنی وجود ندارد.</string>
+</resources>

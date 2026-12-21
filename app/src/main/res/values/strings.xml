@@ -1,0 +1,134 @@
+<resources>
+    <string name="app_name">SalviaPicalo</string>
+    <string name="app_tagline">AI Fashion &amp; Portrait Studio</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_gallery">Gallery</string>
+    <string name="nav_vault">API Vault</string>
+
+    <!-- Modes -->
+    <string name="mode_try_on">Try-On</string>
+    <string name="mode_face_swap">Face Swap</string>
+    <string name="mode_style_prompt">Style Prompt</string>
+
+    <!-- Studio -->
+    <string name="studio_person_slot">Person Photo</string>
+    <string name="studio_garment_slot">Garment Reference</string>
+    <string name="studio_face_slot">Source Face</string>
+    <string name="studio_drop_hint">Tap to choose photo</string>
+    <string name="studio_pick_gallery">Gallery</string>
+    <string name="studio_pick_camera">Camera</string>
+    <string name="studio_pick_sample">Sample</string>
+    <string name="studio_prompt_label">Style / Fit Instructions</string>
+    <string name="studio_prompt_hint_tryon">Optional: e.g. tailored relaxed fit, natural shadows</string>
+    <string name="studio_prompt_hint_style">Describe the outfit or look change you want…</string>
+    <string name="studio_garment_category">Garment</string>
+    <string name="cat_upper_body">Upper</string>
+    <string name="cat_lower_body">Lower</string>
+    <string name="cat_dresses">Full / Dress</string>
+    <string name="studio_consent_label">I confirm I have permission to process these photos and understand results are AI-generated.</string>
+    <string name="studio_generate_cta">Generate Look</string>
+    <string name="studio_generating">Processing…</string>
+    <string name="studio_engine_auto">Auto Smart Router</string>
+    <string name="studio_engine_locked">Locked: %1$s</string>
+    <string name="studio_engine_tap_hint">Switch engine</string>
+
+    <!-- Pre-flight -->
+    <string name="preflight_ready">Ready • Sharp frame</string>
+    <string name="preflight_ready_face">Ready • Face detected</string>
+    <string name="preflight_warning">Check photo quality (%1$s)</string>
+    <string name="preflight_low_res">Low resolution</string>
+    <string name="preflight_too_dark">Low lighting</string>
+    <string name="preflight_too_bright">Overexposed</string>
+    <string name="preflight_blurry">Slightly blurry</string>
+    <string name="preflight_no_face">No clear face found</string>
+    <string name="preflight_multi_face">Multiple faces found</string>
+    <string name="preflight_aspect">Unusual aspect ratio</string>
+
+    <!-- Stages -->
+    <string name="stage_precheck">Pre-checking photo…</string>
+    <string name="stage_uploading">Uploading optimized media…</string>
+    <string name="stage_queued">Queued on engine…</string>
+    <string name="stage_rendering">Rendering look…</string>
+    <string name="stage_finalizing">Finalizing output…</string>
+    <string name="stage_failover">Primary busy — failing over to %1$s</string>
+
+    <!-- Results & Diagnostics -->
+    <string name="result_title">Studio Result</string>
+    <string name="result_before">Before</string>
+    <string name="result_after">After</string>
+    <string name="result_ai_badge">AI Generated</string>
+    <string name="result_sandbox_badge">Sandbox Test</string>
+    <string name="result_save">Save</string>
+    <string name="result_share">Share</string>
+    <string name="result_saved_toast">Saved to Pictures/SalviaPicalo</string>
+    <string name="result_close">Done</string>
+    <string name="error_locked_title">Locked Engine Unavailable</string>
+    <string name="error_auto_title">Generation Failed</string>
+    <string name="error_open_vault">Open Key Slot</string>
+    <string name="error_switch_auto">Use Auto Router</string>
+    <string name="error_dismiss">Dismiss</string>
+    <string name="error_consent_required">Please confirm photo permission before generating.</string>
+    <string name="error_missing_person">Please select a person photo first.</string>
+    <string name="error_missing_ref">Please select a reference image first.</string>
+
+    <!-- Engine Bottom Sheet -->
+    <string name="router_sheet_title">Execution Engine</string>
+    <string name="router_auto_title">Auto Smart Router</string>
+    <string name="router_auto_desc">Ranks eligible engines by quality, live latency, and quota with automatic failover.</string>
+    <string name="router_lock_section">Lock to Specific Engine (No Failover)</string>
+    <string name="router_badge_ready">Ready</string>
+    <string name="router_badge_free">Free Tier</string>
+    <string name="router_badge_needs_key">Key Needed</string>
+    <string name="router_badge_needs_url">Server URL</string>
+    <string name="router_badge_needs_bridge">URL Bridge</string>
+
+    <!-- Gallery -->
+    <string name="gallery_title">Creations</string>
+    <string name="gallery_filter_all">All</string>
+    <string name="gallery_empty_title">Your studio gallery is empty</string>
+    <string name="gallery_empty_desc">Generate your first virtual try-on or face swap to compare before &amp; after looks here.</string>
+    <string name="gallery_delete">Delete</string>
+
+    <!-- Vault & Settings -->
+    <string name="vault_title">API Vault &amp; Settings</string>
+    <string name="vault_subtitle">Keys are encrypted locally with Android Keystore (AES-256-GCM). Nothing is hardcoded.</string>
+    <string name="vault_section_prefs">Studio Preferences</string>
+    <string name="vault_language">Language</string>
+    <string name="vault_lang_en">English (LTR)</string>
+    <string name="vault_lang_fa">فارسی (RTL)</string>
+    <string name="vault_theme">Appearance</string>
+    <string name="vault_theme_dark">Dark Studio</string>
+    <string name="vault_theme_light">Light</string>
+    <string name="vault_theme_system">System</string>
+    <string name="vault_quality">Upload Resolution</string>
+    <string name="vault_quality_balanced">Balanced 1024px</string>
+    <string name="vault_quality_ultra">Ultra 1536px</string>
+    <string name="vault_bridge_title">Temporary Media URL Bridge</string>
+    <string name="vault_bridge_desc">Required for cloud APIs expecting HTTPS image links (Muapi, LightX, WaveSpeed). Uses your personal ImgBB key (10-min auto-expiry).</string>
+    <string name="vault_bridge_enable">Enable URL Bridge</string>
+    <string name="vault_bridge_key_label">ImgBB API Key</string>
+    <string name="vault_section_baseline">Baseline Cloud APIs</string>
+    <string name="vault_section_extended">Extended Cloud APIs</string>
+    <string name="vault_section_selfhosted">Self-Hosted GPU Servers</string>
+    <string name="vault_api_key_label">API Key / Token</string>
+    <string name="vault_base_url_label">Server Base URL</string>
+    <string name="vault_model_label">Model / API Name (Optional)</string>
+    <string name="vault_save_key">Save</string>
+    <string name="vault_test_ping">Test Connection</string>
+    <string name="vault_clear_key">Clear</string>
+    <string name="vault_saved_badge">Saved</string>
+    <string name="vault_saved_toast">%1$s credentials saved securely</string>
+    <string name="vault_bridge_saved_toast">URL Bridge settings saved</string>
+    <string name="vault_open_guide">Get Key / Docs</string>
+    <string name="vault_telemetry_stats">Avg %1$s • %2$d ok / %3$d err</string>
+    <string name="result_save_failed">Could not save image to gallery</string>
+    <string name="result_drag_hint">Drag slider to compare • Pinch to zoom • Double-tap to reset</string>
+    <string name="preflight_checking">Checking photo…</string>
+    <string name="vault_ping_ok">Online (%1$d ms)</string>
+    <string name="vault_ping_fail">Error: %1$s</string>
+    <string name="vault_camera_denied">Camera permission denied. You can still pick from Gallery.</string>
+    <string name="vault_about_title">Responsible AI &amp; Privacy</string>
+    <string name="vault_about_desc">SalviaPicalo connects directly from your device to your chosen API endpoints. No built-in bypass flags are used; standard provider safety rules remain respected.</string>
+</resources>

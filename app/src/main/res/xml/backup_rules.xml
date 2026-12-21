@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude Keystore-encrypted API vault (keys are hardware-bound and non-transferable) -->
+    <exclude domain="sharedpref" path="salvia_encrypted_vault.xml" />
+</full-backup-content>
