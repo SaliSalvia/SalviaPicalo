@@ -46,17 +46,34 @@
 - تم تیره و حالت‌های روشن/سیستمی.
 - تجربه کاربری متمرکز بر نمایش، مقایسه و مدیریت خروجی تصویر.
 
-## Providerهای یکپارچه‌شده
+## فهرست کامل Providerهای یکپارچه‌شده (۱۴ Adapter)
 
-README پروژه ۱۴ Adapter را مستند می‌کند که شامل دسته‌های زیر هستند:
+### APIهای ابری پایه
 
-- سرویس‌های Virtual Try-On و ویرایش تصویر مانند YouCam، Hugging Face Spaces، LightX و سرویس‌های سازگار.
-- سرویس‌های Face Swap و پردازش تصویر مانند WaveSpeedAI و سایر APIهای پیکربندی‌شده.
-- Providerهای مبتنی بر Gemini و APIهای تصویر.
-- سرورهای GPU خودمیزبان مانند پیاده‌سازی‌های مبتنی بر ReActor یا رابط‌های سازگار.
+1. **YouCam API (Perfect Corp S2S v2.0):** آپلود دومرحله‌ای رسانه و Polling برای دریافت نتیجه کار.
+2. **Hugging Face Spaces:** اتصال از طریق Gradio v5 REST و SSE؛ شامل Spaceهای `yisol/IDM-VTON`، `CatVTON` و `Kolors`.
+3. **LightX API:** مسیرهای v1 و v2، همراه با پل URL موقت رسانه.
+4. **RapidAPI Texel.Moda:** گردش‌کار Virtual Try-On با ارسال مستقیم Multipart.
+5. **Gemini Image Studio:** اتصال BYOK از طریق `generateContent`.
+6. **WaveSpeedAI v3:** گردش‌کار Face Swap با Polling ناهم‌زمان پیش‌بینی.
 
-فعال‌بودن هر Adapter به کلید معتبر، endpoint، طرح سرویس، دسترسی شبکه و تغییرات API ارائه‌دهنده وابسته است. فهرست دقیق نام و روش اتصال هر سرویس در کد و مستندات همان نسخه بررسی شود.
+### APIهای ابری تکمیلی
 
+7. **Muapi.ai:** عملیات `ai-image-face-swap` با پشتیبانی از کلیدهای Sandbox و Live.
+8. **Wiro AI:** اتصال به گردش‌کار `Qwen-Image-Edit`.
+9. **PixaryAI:** اتصال به REST Platform.
+10. **Civitai:** Orchestration API با جریان استاندارد Recipe.
+
+### سرورهای GPU خودمیزبان
+
+11. **nvzhuang:** رابط GoFrame با درخواست `POST /tryon`.
+12. **ReActor:** اتصال به SD-WebUI از مسیر `POST /reactor/image`.
+13. **Open-Generative-AI:** endpoint پایه قابل تنظیم برای سرور خودمیزبان.
+14. **Open-Higgsfield:** endpoint پایه قابل تنظیم برای سرور خودمیزبان.
+
+**پل رسانه موقت:** برخی APIهای ابری مانند Muapi، LightX و WaveSpeed به URL عمومی HTTPS برای تصویر ورودی نیاز دارند. در این مسیر، Temporary Media URL Bridge در API Vault می‌تواند با کلید ImgBB متعلق به کاربر، URL موقت بسازد؛ انقضای خودکار این URL در تنظیمات فعلی ۱۰ دقیقه است.
+
+فعال‌بودن هر Adapter به کلید معتبر، endpoint، طرح سرویس، دسترسی شبکه و تغییرات API ارائه‌دهنده وابسته است. ذکر Adapter در این فهرست به معنی تضمین دسترس‌پذیری دائمی Provider بیرونی نیست.
 ## معماری و فناوری‌ها
 
 | ماژول | مسئولیت |
