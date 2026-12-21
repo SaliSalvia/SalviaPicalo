@@ -1,47 +1,107 @@
+<div align="center">
+
 # SalviaPicalo
+### استودیوی هوشمند ویرایش تصویر و تجربه مجازی پوشاک
 
-A multi-module Android studio app for **AI Virtual Clothes Try-On**, **Face Swap**, and **Style Prompt Editing**, built with **Kotlin**, **Jetpack Compose (Material 3)**, **Room**, and **Android Keystore (AES-256-GCM)** encrypted BYOK key management.
+**Virtual Try-On، Face Swap و ویرایش مبتنی بر پرامپت در یک اپلیکیشن چندماژولی اندروید.**
 
-## Highlights
+![Android](https://img.shields.io/badge/Android-Kotlin%20%7C%20Compose-3DDC84?logo=android&logoColor=white)
+![Security](https://img.shields.io/badge/Key%20Vault-AES--256--GCM-167C80)
+![Providers](https://img.shields.io/badge/Provider%20Adapters-14-7F52FF)
 
-- **Obsidian Salvia Studio UI**: Dark-first aesthetic (`#0A0D12`) with emerald-mint accents (`#2DD4BF` → `#10B981`), subtle champagne badges (`#F3D2A2`), adaptive Light/System mode, shimmer scanner overlay, and interactive **Before/After drag comparison slider** with pinch-to-zoom.
-- **Dual-Mode Execution Router**:
-  - **Auto Smart Router**: Ranks eligible engines by quality tier, EMA latency (from Room telemetry), and failure cooldowns with automatic failover.
-  - **Hard Provider Lock**: Pins execution strictly to one user-selected API with **zero fallback** and actionable diagnostics.
-- **First-Class Bilingual Localization**: Instant in-app switch between **English (LTR, Plus Jakarta Sans)** and **Persian (RTL, Vazirmatn)** with no app restart.
-- **Zero-Waste Media Pipeline**: EXIF auto-orientation, adaptive resize (`1024px` / `1536px` JPEG), and offline on-device face/exposure/sharpness pre-flight checks.
-- **Strict BYOK Encrypted Vault**: All API keys and self-hosted server URLs are encrypted locally via Android Keystore (`AES-256-GCM`) — zero hardcoded keys.
+</div>
 
-## Integrated Providers (14 Adapters)
+---
 
-### Baseline Cloud APIs
-- YouCam API (Perfect Corp S2S v2.0 — 2-step upload + task polling)
-- Hugging Face Spaces via Gradio v5 REST + SSE (`yisol/IDM-VTON`, `CatVTON`, `Kolors`)
-- LightX API (v1/v2 with Temporary Media URL Bridge)
-- RapidAPI Texel.Moda Virtual Try-On Diffusion (direct multipart)
-- Gemini Image Studio (BYOK `generateContent`)
-- WaveSpeedAI v3 Face Swap (async prediction polling)
+## معرفی
 
-### Extended Cloud APIs
-- Muapi.ai (`ai-image-face-swap`, sandbox & live keys)
-- Wiro AI (`Qwen-Image-Edit`)
-- PixaryAI REST Platform
-- Civitai Orchestration API (standard recipe flow)
+**SalviaPicalo** یک استودیوی اندرویدی چندماژولی برای گردش‌کارهای ویرایش تصویر مبتنی بر سرویس‌های هوش مصنوعی است. تمرکز پروژه بر اتصال چند موتور، مدیریت امن کلیدهای شخصی کاربر (BYOK)، آماده‌سازی رسانه، انتخاب مسیر اجرا و نمایش نتیجه در یک تجربه کاربری منسجم است.
 
-### Self-Hosted GPU Servers
-- nvzhuang (GoFrame `POST /tryon`)
-- ReActor (SD-WebUI `POST /reactor/image`)
-- Open-Generative-AI (custom base URL)
-- Open-Higgsfield (custom base URL)
+این برنامه یک مدل واحد و محلی را اجرا نمی‌کند؛ بخش مهمی از پردازش به APIهای ابری یا سرورهای GPU انتخابی کاربر متکی است. در نتیجه دسترسی، کیفیت، زمان پاسخ و هزینه به ارائه‌دهنده و طرح سرویس وابسته‌اند.
 
-> **Note**: Cloud APIs that require public HTTPS image URLs (Muapi, LightX, WaveSpeed) work with the optional **Temporary Media URL Bridge** in API Vault using your own ImgBB key (10-minute auto-expiry).
+## قابلیت‌های اصلی
 
-## Project Structure
+### گردش‌کار تصویر
+- Virtual Clothes Try-On برای تجربه مجازی پوشاک با سرویس‌های سازگار.
+- Face Swap با Providerهای پشتیبانی‌شده.
+- ویرایش تصویر بر اساس پرامپت و سرویس‌های مولد/ویرایشی.
+- نمایش نتیجه با مقایسه Before/After، بزرگ‌نمایی و ابزارهای مشاهده.
+- اصلاح جهت تصویر با توجه به EXIF و تغییر اندازه تطبیقی برای آماده‌سازی ارسال.
 
-- `:app` — Compose UI, Obsidian Salvia theme, Navigation, ViewModel, Dual-Mode `ExecutionRouter`
-- `:core-model` — Domain models, `RoutingMode`, capabilities, pre-flight & result contracts
-- `:core-security` — Android Keystore AES-256-GCM vault & DataStore settings
-- `:core-media` — EXIF fix, smart resize, offline face/lighting check, MediaStore export
-- `:core-network` — OkHttp HTTP/2 pool, Gradio v5 SSE parser, exponential backoff poller, URL Bridge
-- `:core-database` — Room DB for creation history and provider EMA latency telemetry
-- `:providers/*` — Isolated adapter modules for every cloud and self-hosted provider
+### Router دوحالته
+- **Auto Smart Router:** رتبه‌بندی Providerهای واجد شرایط بر اساس سطح کیفیت، میانگین متحرک تأخیر و وضعیت خطا/وقفه.
+- **Hard Provider Lock:** اجرای درخواست فقط از Provider انتخاب‌شده، بدون انتقال خودکار به سرویس دیگر.
+- ثبت داده‌های تأخیر و نتیجه برای تصمیم‌گیری مسیریاب.
+- نمایش خطاها و تشخیص مسیرهای ناموفق.
+
+### مدیریت کلید و اتصال
+- الگوی BYOK برای استفاده از کلیدهای API متعلق به کاربر.
+- رمزنگاری کلیدها و نشانی سرورهای شخصی با Android Keystore و AES-256-GCM.
+- جداسازی Adapterهای Provider در ماژول‌های مستقل.
+- پشتیبانی از سرویس‌های ابری و مقصدهای GPU خودمیزبان در صورت پیکربندی.
+
+### زبان و رابط کاربری
+- رابط فارسی راست‌به‌چپ و انگلیسی چپ‌به‌راست.
+- تعویض زبان درون برنامه بدون نیاز به راه‌اندازی مجدد.
+- تم تیره و حالت‌های روشن/سیستمی.
+- تجربه کاربری متمرکز بر نمایش، مقایسه و مدیریت خروجی تصویر.
+
+## Providerهای یکپارچه‌شده
+
+README پروژه ۱۴ Adapter را مستند می‌کند که شامل دسته‌های زیر هستند:
+
+- سرویس‌های Virtual Try-On و ویرایش تصویر مانند YouCam، Hugging Face Spaces، LightX و سرویس‌های سازگار.
+- سرویس‌های Face Swap و پردازش تصویر مانند WaveSpeedAI و سایر APIهای پیکربندی‌شده.
+- Providerهای مبتنی بر Gemini و APIهای تصویر.
+- سرورهای GPU خودمیزبان مانند پیاده‌سازی‌های مبتنی بر ReActor یا رابط‌های سازگار.
+
+فعال‌بودن هر Adapter به کلید معتبر، endpoint، طرح سرویس، دسترسی شبکه و تغییرات API ارائه‌دهنده وابسته است. فهرست دقیق نام و روش اتصال هر سرویس در کد و مستندات همان نسخه بررسی شود.
+
+## معماری و فناوری‌ها
+
+| ماژول | مسئولیت |
+|---|---|
+| app | رابط Compose، Navigation و ViewModel |
+| core-model | مدل‌های دامنه، قرارداد نتیجه و حالت Router |
+| core-security | خزانه کلید رمزنگاری‌شده و تنظیمات |
+| core-media | اصلاح EXIF، تغییر اندازه و بررسی اولیه تصویر |
+| core-network | اتصال HTTP، SSE، Polling و پل رسانه |
+| core-database | Room و ثبت تاریخچه/تأخیر Provider |
+| providers | Adapterهای جداگانه سرویس‌ها |
+
+فناوری‌های اصلی: Kotlin، Jetpack Compose، Room، Android Keystore، DataStore و OkHttp.
+
+## نصب و ساخت
+
+برای ساخت محلی:
+
+~~~bash
+git clone https://github.com/SaliSalvia/SalviaPicalo.git
+cd SalviaPicalo
+./gradlew assembleDebug
+~~~
+
+نسخه Release و تنظیمات امضا را مطابق Workflow و مستندات مخزن بسازید. کلیدهای API، فایل Keystore و رمزهای امضا نباید وارد Git شوند.
+
+## هزینه، امنیت و حریم خصوصی
+
+- استفاده از APIهای خارجی ممکن است هزینه، محدودیت نرخ یا سهمیه مصرف داشته باشد.
+- کلید API را فقط در مخزن امن برنامه وارد کنید و در صورت افشا آن را باطل کنید.
+- تصاویر ارسالی ممکن است به سرویس بیرونی منتقل شوند؛ سیاست نگهداری و استفاده از داده هر Provider را پیش از استفاده بخوانید.
+- از تصویر اشخاص بدون رضایت آن‌ها برای Face Swap یا تغییر هویت استفاده نکنید.
+- خروجی تولیدشده ممکن است خطا یا اعوجاج داشته باشد؛ قبل از انتشار، نتیجه را بررسی کنید.
+- این برنامه ابزار خلاقانه و ویرایشی است و خروجی آن نباید برای جعل هویت، فریب یا نقض حریم خصوصی استفاده شود.
+
+## مجوز
+
+مجوز کد، کتابخانه‌ها و مدل‌های شخص ثالث یکسان نیست. پیش از انتشار یا بازتوزیع، فایل‌های مجوز و شرایط استفاده Providerها را جداگانه بررسی کنید.
+
+---
+
+<div align="center">
+
+**SalviaPicalo — چند موتور هوش مصنوعی، یک گردش‌کار تصویری قابل کنترل.**
+
+[مشاهده مخزن](https://github.com/SaliSalvia/SalviaPicalo)
+
+</div>
