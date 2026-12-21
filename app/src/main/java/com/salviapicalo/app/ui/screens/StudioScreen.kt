@@ -1,4 +1,4 @@
-package com.example.ui.screens
+package com.salviapicalo.app.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -38,16 +38,16 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
-import com.example.R
-import com.example.core.RouterExecutionResult
-import com.example.ui.ActiveGenerationUi
-import com.example.ui.SelectedImageSlot
-import com.example.ui.VaultProviderUiState
-import com.example.ui.components.ResultComparisonDialog
-import com.example.ui.components.SalviaShimmerScannerOverlay
-import com.example.ui.theme.ChampagneGold
-import com.example.ui.theme.SalviaEmerald
-import com.example.ui.theme.SalviaMint
+import com.salviapicalo.app.R
+import com.salviapicalo.app.core.RouterExecutionResult
+import com.salviapicalo.app.ui.ActiveGenerationUi
+import com.salviapicalo.app.ui.SelectedImageSlot
+import com.salviapicalo.app.ui.VaultProviderUiState
+import com.salviapicalo.app.ui.components.ResultComparisonDialog
+import com.salviapicalo.app.ui.components.SalviaShimmerScannerOverlay
+import com.salviapicalo.app.ui.theme.ChampagneGold
+import com.salviapicalo.app.ui.theme.SalviaEmerald
+import com.salviapicalo.app.ui.theme.SalviaMint
 import com.salviapicalo.core.model.*
 import com.salviapicalo.core.security.UserSettings
 import java.io.File

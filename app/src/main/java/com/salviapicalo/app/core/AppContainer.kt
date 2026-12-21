@@ -1,4 +1,4 @@
-package com.example.core
+package com.salviapicalo.app.core
 
 import android.content.Context
 import com.salviapicalo.core.database.ProviderTelemetryRepository

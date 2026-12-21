@@ -1,4 +1,4 @@
-package com.example.ui.screens
+package com.salviapicalo.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -29,10 +29,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.example.R
-import com.example.ui.components.ResultComparisonDialog
-import com.example.ui.components.formatLatency
-import com.example.ui.theme.SalviaMint
+import com.salviapicalo.app.R
+import com.salviapicalo.app.ui.components.ResultComparisonDialog
+import com.salviapicalo.app.ui.components.formatLatency
+import com.salviapicalo.app.ui.theme.SalviaMint
 import com.salviapicalo.core.model.GenerationMode
 import com.salviapicalo.core.model.GenerationRecordModel
 import java.io.File

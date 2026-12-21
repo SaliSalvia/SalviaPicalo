@@ -1,4 +1,4 @@
-package com.example
+package com.salviapicalo.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,14 +21,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.core.LocalizedContent
-import com.example.ui.AppTab
-import com.example.ui.SalviaViewModel
-import com.example.ui.components.EngineSelectorBottomSheet
-import com.example.ui.screens.GalleryScreen
-import com.example.ui.screens.StudioScreen
-import com.example.ui.screens.VaultScreen
-import com.example.ui.theme.SalviaPicaloTheme
+import com.salviapicalo.app.core.LocalizedContent
+import com.salviapicalo.app.ui.AppTab
+import com.salviapicalo.app.ui.SalviaViewModel
+import com.salviapicalo.app.ui.components.EngineSelectorBottomSheet
+import com.salviapicalo.app.ui.screens.GalleryScreen
+import com.salviapicalo.app.ui.screens.StudioScreen
+import com.salviapicalo.app.ui.screens.VaultScreen
+import com.salviapicalo.app.ui.theme.SalviaPicaloTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {

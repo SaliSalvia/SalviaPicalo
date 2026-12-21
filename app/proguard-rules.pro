@@ -1,6 +1,7 @@
 # Preserve line numbers for readable crash reports
 -keepattributes SourceFile,LineNumberTable
 -keepattributes Signature,InnerClasses,EnclosingMethod
+-keepattributes *Annotation*,RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations
 
 # Room entities and database classes
 -keep class * extends androidx.room.RoomDatabase
@@ -12,12 +13,8 @@
 -dontwarn okio.**
 -keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
 
-# Moshi
--keepclassmembers class * {
-    @com.squareup.moshi.FromJson <methods>;
-    @com.squareup.moshi.ToJson <methods>;
-}
-
-# SalviaPicalo domain models & provider adapters
+# SalviaPicalo domain models, provider adapters, and app entry points
 -keep class com.salviapicalo.core.model.** { *; }
 -keep class com.salviapicalo.providers.** { *; }
+-keep class com.salviapicalo.app.SalviaPicaloApp { *; }
+-keep class com.salviapicalo.core.security.** { *; }

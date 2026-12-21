@@ -1,4 +1,4 @@
-package com.example.core
+package com.salviapicalo.app.core
 
 import com.salviapicalo.core.database.ProviderTelemetryRepository
 import com.salviapicalo.core.model.*

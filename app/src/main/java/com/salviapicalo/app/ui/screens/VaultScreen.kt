@@ -1,4 +1,4 @@
-package com.example.ui.screens
+package com.salviapicalo.app.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,13 +24,13 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.R
-import com.example.ui.VaultProviderUiState
-import com.example.ui.components.ReadinessChip
-import com.example.ui.components.formatLatency
-import com.example.ui.theme.ChampagneGold
-import com.example.ui.theme.SalviaEmerald
-import com.example.ui.theme.SalviaMint
+import com.salviapicalo.app.R
+import com.salviapicalo.app.ui.VaultProviderUiState
+import com.salviapicalo.app.ui.components.ReadinessChip
+import com.salviapicalo.app.ui.components.formatLatency
+import com.salviapicalo.app.ui.theme.ChampagneGold
+import com.salviapicalo.app.ui.theme.SalviaEmerald
+import com.salviapicalo.app.ui.theme.SalviaMint
 import com.salviapicalo.core.model.*
 import com.salviapicalo.core.security.UserSettings
 
@@ -480,7 +481,7 @@ private fun ProviderVaultCard(
                             ) {
                                 Text(stringResource(R.string.vault_open_guide), style = MaterialTheme.typography.labelSmall)
                                 Spacer(Modifier.width(4.dp))
-                                Icon(Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(14.dp))
                             }
                         }
                     }

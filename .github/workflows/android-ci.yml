@@ -1,28 +1,187 @@
-name: Android CI
+name: Build SalviaPicalo APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, 'freebuff/**', 'integration/**' ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salviapicalo-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   build:
+    name: Test & Build APK
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    timeout-minutes: 50
+    permissions:
+      contents: read
 
-      - name: Set up JDK 17
+    env:
+      HAS_RELEASE_SIGNING: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' && secrets.RELEASE_STORE_PASSWORD != '' && secrets.RELEASE_KEY_PASSWORD != '' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
           distribution: 'temurin'
+          java-version: '21'
 
-      - name: Setup Gradle
+      - name: Set up Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK" ]; then
+            echo "::error::Android SDK not found at $SDK"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SDKMANAGER_DIR=""
+          for dir in "$SDK/cmdline-tools/latest/bin" "$SDK"/cmdline-tools/*/bin "$SDK/tools/bin"; do
+            if [ -x "$dir/sdkmanager" ]; then
+              SDKMANAGER_DIR="$dir"
+              break
+            fi
+          done
+          if [ -z "$SDKMANAGER_DIR" ]; then
+            echo "::error::sdkmanager not found under $SDK"
+            exit 1
+          fi
+          echo "$SDKMANAGER_DIR" >> "$GITHUB_PATH"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          "$SDKMANAGER_DIR/sdkmanager" --version
+
+      - name: Install required Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0"
+          sdkmanager --list_installed
+
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Version gate
+        run: |
+          set -euo pipefail
+          VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
+          VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)"
+          test -n "$VERSION_CODE"
+          test -n "$VERSION_NAME"
+          echo "Version: $VERSION_NAME ($VERSION_CODE)"
+          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" != "v$VERSION_NAME" ]]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match app/build.gradle.kts versionName ($VERSION_NAME)"
+            exit 1
+          fi
 
-      - name: Run Unit Tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+      - name: Run unit tests and build Debug APK
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --console=plain :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee gradle-build.log
+
+      - name: Prepare Debug APK artifact
+        if: always()
+        run: |
+          mkdir -p dist
+          if [ -s app/build/outputs/apk/debug/app-debug.apk ]; then
+            cp app/build/outputs/apk/debug/app-debug.apk dist/SalviaPicalo-debug.apk
+          else
+            echo "::warning::Debug APK was not produced."
+          fi
+          ls -lh dist
+
+      - name: Require signing secrets for version tags
+        if: ${{ startsWith(github.ref, 'refs/tags/v') && env.HAS_RELEASE_SIGNING != 'true' }}
+        run: |
+          echo "::error::Version tags require RELEASE_KEYSTORE_BASE64, RELEASE_STORE_PASSWORD and RELEASE_KEY_PASSWORD secrets."
+          exit 1
+
+      - name: Build Signed Release APK
+        if: ${{ env.HAS_RELEASE_SIGNING == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS || 'salviapicalo' }}
+          RELEASE_STORE_FILE: ${{ github.workspace }}/release.keystore
+        run: |
+          set -euo pipefail
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > release.keystore
+          keytool -list -keystore release.keystore -storepass "$RELEASE_STORE_PASSWORD" -alias "$RELEASE_KEY_ALIAS" > /dev/null
+          ./gradlew --no-daemon --console=plain :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk dist/SalviaPicalo-release.apk
+          ls -lh dist
+
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -f release.keystore
+
+      - name: Verify Release APK and metadata
+        if: ${{ success() && hashFiles('dist/SalviaPicalo-release.apk') != '' }}
+        run: |
+          set -euo pipefail
+          RELEASE_APK="dist/SalviaPicalo-release.apk"
+          APKSIGNER="$ANDROID_HOME/build-tools/37.0.0/apksigner"
+          AAPT="$ANDROID_HOME/build-tools/37.0.0/aapt"
+          test -s "$RELEASE_APK"
+          test -x "$APKSIGNER"
+          test -x "$AAPT"
+          "$APKSIGNER" verify --verbose --print-certs "$RELEASE_APK"
+
+          EXPECTED_VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
+          EXPECTED_VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)"
+          test -n "$EXPECTED_VERSION_CODE"
+          test -n "$EXPECTED_VERSION_NAME"
+
+          BADGING="$("$AAPT" dump badging "$RELEASE_APK")"
+          EXPECTED_PACKAGE="package: name='com.salviapicalo.app' versionCode='$EXPECTED_VERSION_CODE' versionName='$EXPECTED_VERSION_NAME'"
+          grep -F "$EXPECTED_PACKAGE" <<< "$BADGING"
+          echo "Verified release metadata: $EXPECTED_PACKAGE"
+
+      - name: Upload Release mapping
+        if: always() && hashFiles('app/build/outputs/mapping/release/mapping.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: SalviaPicalo-release-mapping
+          path: app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Upload APK artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SalviaPicalo-APK
+          path: dist/*.apk
+          if-no-files-found: warn
+          retention-days: 30
+
+  publish-release:
+    name: Publish signed GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: SalviaPicalo-APK
+          path: dist
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SalviaPicalo ${{ github.ref_name }}
+          files: dist/SalviaPicalo-release.apk
+          generate_release_notes: true

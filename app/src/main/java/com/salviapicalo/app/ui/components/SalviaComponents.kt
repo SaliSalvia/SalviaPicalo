@@ -1,4 +1,4 @@
-package com.example.ui.components
+package com.salviapicalo.app.ui.components
 
 import android.content.Intent
 import androidx.compose.animation.core.*
@@ -39,12 +39,12 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
-import com.example.R
-import com.example.core.ReadinessState
-import com.example.ui.VaultProviderUiState
-import com.example.ui.theme.ChampagneGold
-import com.example.ui.theme.SalviaEmerald
-import com.example.ui.theme.SalviaMint
+import com.salviapicalo.app.R
+import com.salviapicalo.app.core.ReadinessState
+import com.salviapicalo.app.ui.VaultProviderUiState
+import com.salviapicalo.app.ui.theme.ChampagneGold
+import com.salviapicalo.app.ui.theme.SalviaEmerald
+import com.salviapicalo.app.ui.theme.SalviaMint
 import com.salviapicalo.core.model.*
 import java.io.File
 import java.util.Locale
