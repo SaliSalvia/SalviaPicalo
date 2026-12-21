@@ -21,6 +21,24 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # app/build.gradle.kts expects this deterministic file at the repository root.
+      # Generate an ephemeral CI-only debug key; never commit signing keys to Git.
+      - name: Generate CI debug keystore
+        shell: bash
+        run: |
+          if [ ! -f "$GITHUB_WORKSPACE/debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore "$GITHUB_WORKSPACE/debug.keystore" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
