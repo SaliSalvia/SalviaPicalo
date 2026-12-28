@@ -1,82 +1,52 @@
+<div align="center">
+
 # SalviaPicalo
+### AI Virtual Try-On, Face Swap & Style Editing Studio for Android
 
-[![Download APK](https://img.shields.io/badge/APK-SalviaPicalo-1a7f37?logo=android&logoColor=white)](https://github.com/SaliSalvia/SalviaPicalo/releases/latest/download/SalviaPicalo-release.apk)
+[![Release](https://img.shields.io/github/v/release/SaliSalvia/SalviaPicalo?label=Release&color=2da44e)](https://github.com/SaliSalvia/SalviaPicalo/releases)
+[![Download APK](https://img.shields.io/badge/APK-Latest%20Release-1a7f37?logo=android&logoColor=white)](https://github.com/SaliSalvia/SalviaPicalo/releases/latest/download/SalviaPicalo-release.apk)
+![Kotlin](https://img.shields.io/badge/Kotlin-Multi--module-7F52FF?logo=kotlin&logoColor=white)
+![Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4)
+![License](https://img.shields.io/badge/License-MIT-0A7F5A)
 
-The download button always points to the latest signed release APK. Requires Android 7.0 (API 24) or newer.
+Requires Android 7.0 (API 24)+. The download badge always points to the latest signed release APK.
 
-A multi-module Android app for **AI Virtual Clothes Try-On**, **Face Swap**, and **Style Prompt Editing**, built with **Kotlin**, **Jetpack Compose (Material 3)**, **Room**, and **Android Keystore (AES-256-GCM)** encrypted BYOK key management.
+</div>
+
+---
+
+A multi-module Android application for **AI Virtual Clothes Try-On**, **Face Swap**, and **Style Prompt Editing**, built with **Kotlin**, **Jetpack Compose (Material 3)**, **Room**, and **Android Keystore (AES-256-GCM)** encrypted BYOK key management.
 
 ## Highlights
 
-- **Obsidian Salvia Studio UI**: Dark-first aesthetic (`#0A0D12`) with emerald-mint accents (`#2DD4BF` → `#10B981`), subtle champagne badges (`#F3D2A2`), adaptive Light/System mode, shimmer scanner overlay, and interactive **Before/After drag comparison slider** with pinch-to-zoom.
+- **Obsidian Salvia Studio UI**: dark-first aesthetic with emerald-mint accents, shimmer scanner overlay, and an interactive **Before/After drag comparison slider** with pinch-to-zoom
 - **Dual-Mode Execution Router**:
-  - **Auto Smart Router**: Ranks eligible engines by quality tier, EMA latency (from Room telemetry), and failure cooldowns with automatic failover.
-  - **Hard Provider Lock**: Pins execution strictly to one user-selected API with **zero fallback** and actionable diagnostics.
-- **First-Class Bilingual Localization**: Instant in-app switch between **English (LTR, Plus Jakarta Sans)** and **Persian (RTL, Vazirmatn)** with no app restart.
-- **Zero-Waste Media Pipeline**: EXIF auto-orientation, adaptive resize (`1024px` / `1536px` JPEG), and offline on-device face/exposure/sharpness pre-flight checks.
-- **Strict BYOK Encrypted Vault**: All API keys and self-hosted server URLs are encrypted locally via Android Keystore (`AES-256-GCM`) — zero hardcoded keys.
+  - *Auto Smart Router* — ranks eligible engines by quality tier, EMA latency (Room telemetry) and failure cooldowns, with automatic failover
+  - *Hard Provider Lock* — pins execution to one user-selected API with zero fallback and actionable diagnostics
+- **First-class bilingual localization**: instant in-app switch between **English (LTR, Plus Jakarta Sans)** and **Persian (RTL, Vazirmatn)** — no restart
+- **Zero-waste media pipeline**: EXIF auto-orientation, adaptive resize, offline on-device face/exposure/sharpness pre-flight checks
+- **Strict BYOK encrypted vault**: all API keys and self-hosted server URLs encrypted locally via Android Keystore (AES-256-GCM) — zero hardcoded keys
 
-## Integrated Providers (14 Adapters)
+## Integrated providers (14 adapters)
 
-### Baseline Cloud APIs
-- YouCam API (Perfect Corp S2S v2.0 — 2-step upload + task polling)
-- Hugging Face Spaces via Gradio v5 REST + SSE (`yisol/IDM-VTON`, `CatVTON`, `Kolors`)
-- LightX API (v1/v2 with Temporary Media URL Bridge)
-- RapidAPI Texel.Moda Virtual Try-On Diffusion (direct multipart)
-- Gemini API (BYOK `generateContent`)
-- WaveSpeedAI v3 Face Swap (async prediction polling)
+- **Baseline cloud APIs:** YouCam (Perfect Corp S2S v2.0), Hugging Face Spaces via Gradio v5 REST + SSE (`yisol/IDM-VTON`, `CatVTON`, `Kolors`), LightX, RapidAPI Texel.Moda, Gemini API (BYOK), WaveSpeedAI v3
+- **Extended cloud APIs:** Muapi.ai, Wiro AI (Qwen-Image-Edit), PixaryAI, Civitai Orchestration
+- **Self-hosted GPU servers:** nvzhuang (GoFrame), ReActor (SD-WebUI), Open-Generative-AI, Open-Higgsfield (custom base URL)
 
-### Extended Cloud APIs
-- Muapi.ai (`ai-image-face-swap`, sandbox & live keys)
-- Wiro AI (`Qwen-Image-Edit`)
-- PixaryAI REST Platform
-- Civitai Orchestration API (standard recipe flow)
+> Cloud APIs requiring public HTTPS image URLs work through the optional **Temporary Media URL Bridge** (your own ImgBB key, 10-minute auto-expiry).
 
-### Self-Hosted GPU Servers
-- nvzhuang (GoFrame `POST /tryon`)
-- ReActor (SD-WebUI `POST /reactor/image`)
-- Open-Generative-AI (custom base URL)
-- Open-Higgsfield (custom base URL)
-
-> **Note**: Cloud APIs that require public HTTPS image URLs (Muapi, LightX, WaveSpeed) work with the optional **Temporary Media URL Bridge** in API Vault using your own ImgBB key (10-minute auto-expiry).
-
-## Project Structure
+## Project structure
 
 ```
 SalviaPicalo/
-├── app/                          # Android application module (com.salviapicalo.app)
-│   ├── build.gradle.kts
-│   ├── proguard-rules.pro
-│   └── src/
-│       ├── main/
-│       │   ├── AndroidManifest.xml
-│       │   ├── java/com/salviapicalo/app/
-│       │   │   ├── MainActivity.kt
-│       │   │   ├── SalviaPicaloApp.kt
-│       │   │   ├── core/         # AppContainer, ExecutionRouter, LocaleHelper
-│       │   │   └── ui/           # ViewModel, screens, components, theme
-│       │   └── res/              # drawable, font, mipmap, values, xml
-│       ├── test/                 # JVM unit tests
-│       └── androidTest/          # Instrumented tests
-├── core-model/                   # Domain models, routing modes, provider contracts
-├── core-security/                # Keystore AES-256-GCM vault & DataStore settings
-├── core-media/                   # EXIF fix, smart resize, pre-flight checks, export
-├── core-network/                 # OkHttp client, Gradio SSE parser, polling, URL bridge
-├── core-database/                # Room database (history + provider telemetry)
-├── providers/                    # Isolated adapter modules, one per provider
-│   ├── provider-api-contract/
-│   ├── provider-youcam/
-│   ├── provider-gradio-hf/
-│   ├── provider-lightx/
-│   ├── provider-rapidapi/
-│   ├── provider-gemini/
-│   ├── provider-wavespeed/
-│   ├── provider-muapi/
-│   ├── provider-cloud-ext/
-│   └── provider-selfhosted/
-├── gradle/libs.versions.toml     # Central dependency versions
-├── build.gradle.kts              # Root build configuration
-└── settings.gradle.kts           # Module includes and repositories
+├── app/                  # Compose UI, ViewModel, screens, theme
+├── core-model/           # Domain models, routing modes, provider contracts
+├── core-security/        # Keystore AES-256-GCM vault & DataStore settings
+├── core-media/           # EXIF fix, smart resize, pre-flight checks, export
+├── core-network/         # OkHttp, Gradio SSE parser, polling, URL bridge
+├── core-database/        # Room (history + provider telemetry)
+├── providers/            # Isolated adapter modules — one per provider
+└── gradle/libs.versions.toml
 ```
 
 ## Build
@@ -85,79 +55,58 @@ SalviaPicalo/
 ./gradlew assembleDebug
 ```
 
-## Release Cycle
+## Release cycle
 
-The workflow in `.github/workflows/android-ci.yml` runs on every push, pull request, manual dispatch, and version tag (`v*`):
+The workflow in `.github/workflows/android-ci.yml` runs on every push, PR, manual dispatch and version tag (`v*`):
 
-1. **Version gate:** it reads `versionCode` and `versionName` from `app/build.gradle.kts`. On a tag, the tag must be exactly `v<versionName>`, or the run stops before building.
-2. Unit tests run and the debug APK is uploaded as the `SalviaPicalo-APK` artifact.
-3. On a tag (or when signing secrets exist), it builds the R8-optimized release, verifies the signature with `apksigner`, checks the package name and version in the APK with `aapt`, and uploads `SalviaPicalo-release.apk`.
-4. On a tag, the `publish-release` job creates a GitHub Release named `SalviaPicalo vX.Y.Z` with generated release notes and attaches the signed APK.
+1. **Version gate** — tag must be exactly `v<versionName>` or the run stops
+2. Unit tests run; debug APK uploaded as artifact
+3. On tag (or with signing secrets): R8-optimized release, `apksigner` verification, `aapt` package/version checks
+4. On tag: GitHub Release with generated notes + signed `SalviaPicalo-release.apk`
 
-### Release steps
+```bash
+git checkout main && git pull
+git tag v1.0.1
+git push origin v1.0.1
+```
 
-1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` and merge to `main` after CI passes.
-2. Add the signing secrets once (see below).
-3. Tag the release and push the tag:
+Signing secrets (Settings → Secrets and variables → Actions): `RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD`, `RELEASE_KEY_ALIAS` (optional, defaults to `salviapicalo`). A tag run without signing secrets fails on purpose.
 
-   ```bash
-   git checkout main && git pull
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
+## License
 
-4. The workflow builds, signs, verifies, and publishes the release. The download link at the top of this README always fetches the latest APK.
+MIT — see [LICENSE](LICENSE).
 
-### Signing secrets (CI)
+---
 
-Set these in **Settings → Secrets and variables → Actions**, or with the `gh` CLI:
+<div dir="rtl">
 
-- `RELEASE_KEYSTORE_BASE64`: base64 output of the keystore file
-- `RELEASE_STORE_PASSWORD`: keystore password
-- `RELEASE_KEY_PASSWORD`: key password
-- `RELEASE_KEY_ALIAS` (optional): key alias, defaults to `salviapicalo`
+# SalviaPicalo
+### استودیوی پرو مجازی لباس، تعویض چهره و ویرایش استایل با هوش مصنوعی
 
-A tag run without signing secrets fails on purpose; no debug-signed APK is published as a release.
+اپلیکیشن **مالتی‌ماژول اندروید** برای **پرو مجازی لباس (Virtual Try-On)**، **تعویض چهره** و **ویرایش استایل با پرامپت**، ساخته‌شده با Kotlin، Jetpack Compose (Material 3)، Room و خزانه کلید رمزنگاری‌شده BYOK با Android Keystore (AES-256-GCM).
 
-### Local / Termux build (Signed)
+## نکات برجسته
 
-The release build is optimized with R8 code shrinking and resource shrinking. Signing keys are never committed; Gradle reads them from `keystore.properties` in the project root or from environment variables.
+- **رابط کاربری Obsidian Salvia Studio** با تم تیره، اسلایدر تعاملی مقایسه قبل/بعد و زوم دوانگشتی
+- **مسیریاب اجرای دو حالته:** حالت هوشمند خودکار (رتبه‌بندی موتورها بر اساس کیفیت، تأخیر و خطا) یا قفل سخت‌گیرانه روی یک ارائه‌دهنده مشخص بدون فال‌بک
+- **دوزبانه کامل:** تغییر لحظه‌ای انگلیسی (LTR) و فارسی (RTL) بدون ری‌استارت — فونت‌های Plus Jakarta Sans و Vazirmatn
+- **خط لوله رسانه بدون اتلاف:** اصلاح EXIF، تغییر اندازه هوشمند و بررسی‌های آفلاین چهره/نور/وضوح روی دستگاه
+- **خزانه امن BYOK:** همه کلیدهای API با AES-256-GCM رمزنگاری می‌شوند؛ هیچ کلیدی در کد نیست
 
-1. Create your own upload key (run once, keep the `.jks` file and passwords safe):
+## ارائه‌دهندگان (۱۴ ادپتر)
 
-   ```bash
-   keytool -genkeypair -v -keystore salviapicalo-release.jks -alias salviapicalo \
-     -keyalg RSA -keysize 2048 -validity 10000
-   ```
+شامل YouCam، Hugging Face Spaces (IDM-VTON، CatVTON، Kolors)، LightX، RapidAPI، Gemini، WaveSpeedAI، Muapi، Wiro، PixaryAI، Civitai و سرورهای خودمیزبان GPU (nvzhuang، ReActor/SD-WebUI و...).
 
-2. Either create `keystore.properties` in the project root:
+## ساخت
 
-   ```properties
-   storeFile=/absolute/path/to/salviapicalo-release.jks
-   storePassword=YOUR_STORE_PASSWORD
-   keyAlias=salviapicalo
-   keyPassword=YOUR_KEY_PASSWORD
-   ```
+```bash
+./gradlew assembleDebug
+```
 
-   or pass environment variables (in Termux, `$HOME` is the Termux home directory):
+برای انتشار: پس از مرج روی main، تگ `v<versionName>` بزنید تا workflow تست کند، نسخه R8 را بسازد، با apksigner تأیید کند و GitHub Release منتشر کند.
 
-   ```bash
-   export RELEASE_STORE_FILE="$HOME/salviapicalo-release.jks"
-   export RELEASE_STORE_PASSWORD="YOUR_STORE_PASSWORD"
-   export RELEASE_KEY_ALIAS="salviapicalo"
-   export RELEASE_KEY_PASSWORD="YOUR_KEY_PASSWORD"
-   ```
+## مجوز
 
-3. Build the release APK:
+MIT — فایل [LICENSE](LICENSE).
 
-   ```bash
-   ./gradlew assembleRelease
-   ```
-
-   Output: `app/build/outputs/apk/release/app-release.apk`.
-
-4. Verify the signature:
-
-   ```bash
-   apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
-   ```
+</div>
